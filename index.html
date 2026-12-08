@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>BLE Webapp</title>
+        <h1>BLE Webapp</h1>
+        <p></p>
+    </head>
+    <body id="body" style="background-color:#FFD0D0">
+<button onclick="connect()">Connect</button>
+        <button onclick="disconnect()">Disconnect</button>
+        
+        <!-- App Transmit (App Tx) Block -->
+        <h2>App Tx</h2>
+        <textarea id="txText" rows="5" cols="60" oninput="updateByteCount()" placeholder="Enter your payload here..."></textarea>
+        <br><br>
+        
+        <!-- Added: Numeric input field and Random button -->
+        Length: <input type="number" id="randomLen" min="1" max="128" style="width: 50px;" placeholder="1-128">
+        <button onclick="generateRandomHex()">Random</button>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        
+        <!-- Original: Write button and length calculation -->
+        <button onclick="writeTx()" id="btnWrite">Write</button>
+        <span id="byteCountDisplay" style="margin-left: 15px; font-weight: bold; color: blue;">0 bytes</span>        
+        <hr>
+
+        <!-- Huge Data File Upload Block -->
+        <h2>Huge Data Transfer</h2>
+        
+        <!-- Hide the native file input to remove the default text, use a custom button to trigger it -->
+        <input type="file" id="binFileInput" accept=".bin" onchange="handleFileSelect(event)" style="display: none;">
+        <button onclick="document.getElementById('binFileInput').click()" id="btnOpenFile">Open File</button>
+        
+        <!-- Display the custom bold filename and size -->
+        <span id="fileInfo" style="margin-left: 10px; font-weight: bold;"></span>
+        <!-- Display the timer -->
+        <span id="timerDisplay" style="margin-left: 10px; font-weight: bold;">00:00.000</span>
+        <br><br>
+        
+        <!-- Start Upload button placed to the left of the Progress Bar -->
+        <button onclick="toggleHugeDataTransfer()" id="btnUpload" disabled>Start Upload</button>
+        <progress id="uploadProgress" value="0" max="100" style="width: 300px; height: 12px; margin-left: 10px;"></progress>
+        <span id="progressText" style="margin-left: 10px; font-weight: bold; color: blue;">0%</span>
+        <hr>
+
+        <!-- App Receive (App Rx) Block -->
+        <h2>App Rx <button onclick="clearRx()">Clear</button></h2>
+        <p id="rx" style="font-family:'Courier New',Courier,monospace"></p>
+        
+        <h2>Log <button onclick="clearLog()">Clear</button></h2>
+        <p id="log" style="font-family:'Courier New',Courier,monospace"></p>
+    </body>
+    <script src="ble_webapp_dle.js"></script>
+</html>
